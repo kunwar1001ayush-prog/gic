@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghumo India Community — Travel Together. Experience Forever.</title>
+<meta name="description" content="Don't just visit India. Live it. Join 25,000+ travelers exploring India's mountains, deserts, coasts and culture with Ghumo India Community — verified trip leaders, hidden destinations, real community.">
+<meta property="og:title" content="Ghumo India Community — Travel Together. Experience Forever.">
+<meta property="og:description" content="Not just trips. A community that travels. Explore Ladakh, Spiti, Meghalaya, Kerala and beyond with Ghumo India.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F7F4;
+  --text:#121212;
+  --accent:#123458;
+  --secondary:#D97706;
+  --forest:#2C5F2D;
+  --cream:#FFFDF8;
+  --accent-rgb:18,52,88;
+  --secondary-rgb:217,119,6;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+@media(max-width:900px){ body{cursor:auto;} }
+img,video{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+h1,h2,h3,h4,.serif{font-family:'Playfair Display',serif;}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--secondary);font-weight:600;display:inline-flex;align-items:center;gap:.6em;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--secondary);display:inline-block;}
+.container{width:100%;max-width:1400px;margin:0 auto;padding:0 6vw;}
+@media(max-width:700px){.container{padding:0 6.5vw;}}
+section{position:relative;}
+::selection{background:var(--accent);color:var(--cream);}
+
+/* grain overlay */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.045;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* cursor */
+.cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent);
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),background .3s;}
+.cursor-ring{position:fixed;top:0;left:0;width:38px;height:38px;border-radius:50%;border:1px solid rgba(18,52,88,.4);
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),border-color .3s,opacity .3s;}
+.cursor-ring.big{width:90px;height:90px;border-color:var(--secondary);}
+.cursor.hide,.cursor-ring.hide{opacity:0;}
+@media(max-width:900px){.cursor,.cursor-ring{display:none;}}
+
+/* preloader */
+#preloader{position:fixed;inset:0;background:var(--accent);z-index:10000;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transition:transform 1.1s var(--ease);}
+#preloader.done{transform:translateY(-100%);}
+#preloader .word{font-family:'Playfair Display',serif;color:var(--cream);font-size:clamp(1.6rem,5vw,3rem);font-style:italic;
+  overflow:hidden;}
+#preloader .word span{display:inline-block;transform:translateY(110%);}
+.preload-bar{width:min(240px,50vw);height:1px;background:rgba(255,253,248,.25);margin-top:2.2rem;position:relative;overflow:hidden;}
+.preload-bar i{position:absolute;left:0;top:0;bottom:0;width:0%;background:var(--secondary);}
+.preload-pct{color:rgba(255,253,248,.6);font-size:.7rem;letter-spacing:.2em;margin-top:.9rem;}
+
+/* NAV */
+header{position:fixed;top:0;left:0;width:100%;z-index:500;padding:1.6rem 0;transition:background .5s,padding .5s,box-shadow .5s;}
+header.scrolled{background:rgba(248,247,244,.86);backdrop-filter:blur(14px);padding:1rem 0;box-shadow:0 1px 0 rgba(18,52,88,.08);}
+nav{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.35rem;color:var(--cream);letter-spacing:.01em;transition:color .5s;}
+header.scrolled .logo{color:var(--accent);}
+.logo em{color:var(--secondary);font-style:italic;}
+.nav-links{display:flex;gap:2.4rem;list-style:none;}
+.nav-links a{font-size:.86rem;letter-spacing:.03em;color:rgba(255,253,248,.88);position:relative;padding-bottom:4px;transition:color .5s;}
+header.scrolled .nav-links a{color:var(--text);}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--secondary);transition:width .35s var(--ease);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:1.4rem;}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;letter-spacing:.03em;font-weight:500;padding:.85rem 1.8rem;border-radius:100px;transition:all .4s var(--ease);}
+.btn-solid{background:var(--secondary);color:var(--cream);}
+.btn-solid:hover{background:var(--forest);transform:translateY(-2px);}
+.btn-outline{border:1px solid rgba(255,253,248,.5);color:var(--cream);transition:all .5s;}
+header.scrolled .btn-outline{border-color:rgba(18,52,88,.3);color:var(--text);}
+.btn-outline:hover{background:var(--cream);color:var(--accent);}
+.hamburger{display:none;flex-direction:column;gap:5px;z-index:600;}
+.hamburger span{width:24px;height:1.5px;background:var(--cream);transition:.4s;}
+header.scrolled .hamburger span{background:var(--accent);}
+@media(max-width:900px){
+  .nav-links,.nav-cta .btn-outline{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* HERO */
+.hero{height:100svh;min-height:560px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:var(--cream);}
+.hero-media{position:absolute;inset:0;z-index:1;}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);}
+.hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,26,34,.35) 0%,rgba(10,14,20,.15) 40%,rgba(8,10,14,.75) 100%);}
+.hero-inner{position:relative;z-index:2;padding:0 6vw 4.6rem;width:100%;}
+.hero-eyebrow{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,253,248,.85);margin-bottom:1.4rem;display:flex;align-items:center;gap:.7rem;}
+.hero-eyebrow i{width:32px;height:1px;background:var(--secondary);display:block;}
+.hero h1{font-size:clamp(2.6rem,7.4vw,6.4rem);line-height:.98;font-weight:600;letter-spacing:-.01em;max-width:15ch;}
+.hero h1 .line{overflow:hidden;display:block;}
+.hero h1 .line span{display:inline-block;transform:translateY(115%);}
+.hero h1 em{font-style:italic;color:var(--secondary);font-weight:500;}
+.hero-sub{margin-top:1.6rem;font-size:1.05rem;color:rgba(255,253,248,.82);max-width:34ch;font-weight:300;}
+.hero-actions{margin-top:2.6rem;display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center;}
+.watch-btn{display:inline-flex;align-items:center;gap:.8rem;font-size:.85rem;color:var(--cream);}
+.watch-circle{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,253,248,.5);display:flex;align-items:center;justify-content:center;transition:.4s var(--ease);}
+.watch-btn:hover .watch-circle{background:var(--cream);border-color:var(--cream);}
+.watch-btn:hover .watch-circle svg path{fill:var(--accent);}
+.scroll-indicator{position:absolute;right:6vw;bottom:2.4rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.7rem;color:rgba(255,253,248,.7);}
+.scroll-indicator .mouse{width:22px;height:36px;border:1px solid rgba(255,253,248,.6);border-radius:20px;position:relative;}
+.scroll-indicator .mouse i{position:absolute;top:6px;left:50%;width:3px;height:6px;border-radius:2px;background:var(--secondary);transform:translateX(-50%);animation:scrollDot 1.8s infinite;}
+@keyframes scrollDot{0%{opacity:1;top:6px;}80%{opacity:0;top:20px;}100%{opacity:0;top:6px;}}
+.scroll-indicator span{font-size:.65rem;letter-spacing:.2em;writing-mode:vertical-rl;}
+
+.hero-stats{position:absolute;left:6vw;bottom:2.4rem;z-index:2;display:flex;gap:2.6rem;}
+.hstat{color:var(--cream);}
+.hstat b{display:block;font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:600;}
+.hstat span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,248,.68);}
+@media(max-width:900px){
+  .hero-stats{position:static;margin-top:2.6rem;gap:1.6rem;flex-wrap:wrap;}
+  .hero-inner{padding-bottom:2.2rem;}
+  .scroll-indicator{display:none;}
+}
+
+/* generic section headers */
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3.2rem;flex-wrap:wrap;}
+.section-title{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.04;font-weight:600;max-width:16ch;letter-spacing:-.01em;}
+.section-title em{color:var(--secondary);font-style:italic;}
+.section-desc{max-width:34ch;font-size:.95rem;color:#5b5b58;font-weight:300;line-height:1.6;}
+.pad{padding:8.5rem 0;}
+@media(max-width:700px){.pad{padding:5.2rem 0;}}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--accent);color:var(--cream);padding:1.5rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-track{display:inline-flex;gap:3rem;animation:marquee 32s linear infinite;}
+.marquee-track span{font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;display:inline-flex;align-items:center;gap:3rem;}
+.marquee-track span::after{content:'✦';color:var(--secondary);font-style:normal;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* MASONRY - travel stories */
+.masonry{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:14vw;gap:14px;}
+.m-tile{position:relative;border-radius:14px;overflow:hidden;grid-column:span 2;grid-row:span 2;cursor:pointer;background:#111;}
+.m-tile img,.m-tile video{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease);}
+.m-tile:hover img,.m-tile:hover video{transform:scale(1.08);}
+.m-tile .tag{position:absolute;left:14px;bottom:14px;color:var(--cream);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;z-index:2;opacity:0;transform:translateY(8px);transition:.4s var(--ease);}
+.m-tile:hover .tag{opacity:1;transform:translateY(0);}
+.m-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65) 100%);opacity:0;transition:.4s;}
+.m-tile:hover::after{opacity:1;}
+.m-tile.big{grid-column:span 3;grid-row:span 3;}
+.m-tile.tall{grid-row:span 4;}
+.m-tile.wide{grid-column:span 3;}
+@media(max-width:900px){
+  .masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw;}
+  .m-tile{grid-column:span 1 !important;grid-row:span 1 !important;}
+  .m-tile.big{grid-column:span 2 !important;grid-row:span 2 !important;}
+}
+
+/* REELS */
+.reels-band{background:var(--accent);color:var(--cream);}
+.reels-scroll{display:flex;gap:1.6rem;overflow-x:auto;padding:1rem 6vw 1.6rem;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.reels-scroll::-webkit-scrollbar{display:none;}
+.reel-phone{flex:0 0 auto;width:230px;scroll-snap-align:start;}
+.reel-frame{width:230px;height:460px;border-radius:32px;border:6px solid #0e2138;background:#000;position:relative;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);}
+.reel-frame video{width:100%;height:100%;object-fit:cover;}
+.reel-frame .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:16px;background:#0e2138;border-radius:12px;z-index:3;}
+.reel-frame .glabel{position:absolute;left:12px;bottom:12px;color:#fff;font-size:.78rem;letter-spacing:.06em;z-index:3;text-transform:uppercase;}
+.reel-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,transparent 30%,rgba(0,0,0,.55) 100%);}
+.reel-caption{text-align:center;margin-top:1rem;font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,253,248,.85);}
+
+/* WHY US - editorial rows */
+.why-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:5rem 0;border-top:1px solid rgba(18,52,88,.1);}
+.why-row:last-child{border-bottom:1px solid rgba(18,52,88,.1);}
+.why-row.rev .why-media{order:2;}
+.why-media{border-radius:18px;overflow:hidden;aspect-ratio:4/3;}
+.why-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);}
+.why-row:hover .why-media img{transform:scale(1.05);}
+.why-num{font-family:'Playfair Display',serif;font-style:italic;color:var(--secondary);font-size:1rem;margin-bottom:1rem;}
+.why-text h3{font-size:clamp(1.6rem,2.8vw,2.4rem);margin-bottom:1.1rem;font-weight:600;}
+.why-text p{color:#5b5b58;font-weight:300;line-height:1.75;max-width:42ch;}
+@media(max-width:800px){.why-row,.why-row.rev{grid-template-columns:1fr;}.why-row.rev .why-media{order:0;}}
+
+/* EXPLORE MAP */
+.explore-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.dest-card{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;cursor:pointer;}
+.dest-card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s;filter:saturate(.85);}
+.dest-card:hover img{transform:scale(1.1);filter:saturate(1.1);}
+.dest-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,52,88,0) 40%,rgba(9,20,30,.9) 100%);}
+.dest-info{position:absolute;left:16px;right:16px;bottom:16px;color:#fff;z-index:2;}
+.dest-info .dname{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;}
+.dest-info .dmeta{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:.3rem;display:flex;justify-content:space-between;}
+.dest-more{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;color:#fff;opacity:0;transform:translateY(-6px);transition:.4s var(--ease);z-index:2;}
+.dest-card:hover .dest-more{opacity:1;transform:translateY(0);}
+@media(max-width:900px){.explore-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* FEATURED EXPERIENCES */
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.exp-card{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;}
+.exp-card video,.exp-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);}
+.exp-card:hover video,.exp-card:hover img{transform:scale(1.08);}
+.exp-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78) 100%);}
+.exp-label{position:absolute;left:16px;bottom:16px;right:16px;z-index:2;color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:1rem 1.2rem;transform:translateY(8px);transition:.4s var(--ease);}
+.exp-card:hover .exp-label{transform:translateY(0);background:rgba(255,255,255,.14);}
+.exp-label .etag{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary);}
+.exp-label h4{font-family:'Playfair Display',serif;font-size:1.35rem;margin-top:.3rem;}
+@media(max-width:900px){.exp-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.exp-grid{grid-template-columns:1fr;}}
+
+/* GALLERY masonry (pinterest) */
+.pin-grid{column-count:4;column-gap:14px;}
+.pin-item{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;}
+.pin-item img,.pin-item video{width:100%;display:block;transition:transform .9s var(--ease);}
+.pin-item:hover img,.pin-item:hover video{transform:scale(1.06);}
+.pin-item::after{content:'';position:absolute;inset:0;background:rgba(18,52,88,0);transition:.4s;}
+.pin-item:hover::after{background:rgba(18,52,88,.18);}
+@media(max-width:900px){.pin-grid{column-count:2;}}
+
+/* COMMUNITY collage */
+.collage{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:9vw;gap:12px;}
+.c-item{border-radius:14px;overflow:hidden;position:relative;}
+.c-item img{width:100%;height:100%;object-fit:cover;}
+.c1{grid-column:1/6;grid-row:1/4;transform:rotate(-1deg);}
+.c2{grid-column:6/9;grid-row:1/3;transform:rotate(1.4deg);}
+.c3{grid-column:9/13;grid-row:1/4;transform:rotate(-.8deg);}
+.c4{grid-column:6/9;grid-row:3/6;transform:rotate(-1.6deg);}
+.c5{grid-column:1/5;grid-row:4/6;transform:rotate(1deg);}
+.c6{grid-column:5/9;grid-row:6/8;}
+.c7{grid-column:9/13;grid-row:4/8;transform:rotate(1.2deg);}
+.c8{grid-column:1/5;grid-row:6/8;transform:rotate(-1deg);}
+@media(max-width:900px){
+  .collage{grid-template-columns:repeat(4,1fr);grid-auto-rows:30vw;}
+  .c-item{grid-column:span 2 !important;grid-row:span 1 !important;transform:none !important;}
+}
+
+/* UPCOMING TRIPS timeline */
+.trip-row{display:grid;grid-template-columns:110px 1fr 200px 140px 130px 120px;align-items:center;gap:1.2rem;padding:1.8rem 0;border-top:1px solid rgba(18,52,88,.12);}
+.trip-row:last-child{border-bottom:1px solid rgba(18,52,88,.12);}
+.trip-thumb{width:110px;height:78px;border-radius:10px;overflow:hidden;}
+.trip-thumb img{width:100%;height:100%;object-fit:cover;}
+.trip-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;}
+.trip-name small{display:block;font-family:'Inter';font-weight:300;font-size:.78rem;color:#6b6b68;margin-top:.2rem;}
+.trip-meta{font-size:.78rem;color:#6b6b68;}
+.trip-diff{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.4rem .8rem;border-radius:100px;background:rgba(44,95,45,.1);color:var(--forest);width:fit-content;}
+.trip-price{font-family:'Playfair Display',serif;font-size:1.2rem;}
+.trip-seats{font-size:.72rem;color:var(--secondary);}
+.trip-btn{justify-self:end;font-size:.75rem;letter-spacing:.05em;padding:.7rem 1.3rem;border:1px solid var(--accent);border-radius:100px;transition:.35s;}
+.trip-btn:hover{background:var(--accent);color:var(--cream);}
+@media(max-width:900px){
+  .trip-row{grid-template-columns:1fr;text-align:left;gap:.6rem;}
+  .trip-thumb{width:100%;height:44vw;}
+  .trip-btn{justify-self:start;}
+}
+
+/* CATEGORIES circular */
+.cat-scroll{display:flex;gap:2.2rem;overflow-x:auto;padding-bottom:1rem;scrollbar-width:none;}
+.cat-scroll::-webkit-scrollbar{display:none;}
+.cat-item{flex:0 0 auto;text-align:center;width:150px;}
+.cat-circle{width:150px;height:150px;border-radius:50%;overflow:hidden;position:relative;transition:transform .5s var(--ease);}
+.cat-circle img{width:100%;height:100%;object-fit:cover;}
+.cat-circle::after{content:'';position:absolute;inset:0;background:rgba(18,52,88,.22);transition:.4s;}
+.cat-item:hover .cat-circle{transform:translateY(-8px);}
+.cat-item:hover .cat-circle::after{background:rgba(217,119,6,.28);}
+.cat-item span{display:block;margin-top:1rem;font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;}
+
+/* TESTIMONIALS */
+.testi-wrap{position:relative;height:88vh;min-height:560px;overflow:hidden;border-radius:24px;}
+.testi-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease);}
+.testi-slide.active{opacity:1;z-index:2;}
+.testi-slide img{width:100%;height:100%;object-fit:cover;}
+.testi-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,18,.88) 0%,rgba(8,12,18,.2) 55%,rgba(8,12,18,.5) 100%);}
+.testi-content{position:absolute;left:5%;right:5%;bottom:8%;z-index:3;color:#fff;max-width:760px;}
+.testi-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.4rem,3.2vw,2.4rem);line-height:1.3;}
+.testi-name{margin-top:1.6rem;font-size:.85rem;letter-spacing:.05em;color:rgba(255,255,255,.75);}
+.testi-name b{color:var(--secondary);font-weight:600;}
+.testi-nav{position:absolute;right:5%;bottom:8%;z-index:3;display:flex;gap:.8rem;}
+.testi-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);color:#fff;display:flex;align-items:center;justify-content:center;transition:.3s;}
+.testi-nav button:hover{background:#fff;color:var(--accent);}
+
+/* NUMBERS */
+.numbers-band{background:var(--forest);color:var(--cream);}
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;}
+.num-item b{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:600;display:block;}
+.num-item span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,248,.7);}
+@media(max-width:700px){.num-grid{grid-template-columns:repeat(2,1fr);gap:2.4rem 0;}}
+
+/* FAQ */
+.faq-item{border-top:1px solid rgba(18,52,88,.15);}
+.faq-item:last-child{border-bottom:1px solid rgba(18,52,88,.15);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.9rem 0;cursor:pointer;gap:2rem;}
+.faq-q h4{font-family:'Playfair Display',serif;font-weight:500;font-size:1.25rem;}
+.faq-icon{width:26px;height:26px;position:relative;flex:0 0 auto;}
+.faq-icon::before,.faq-icon::after{content:'';position:absolute;background:var(--accent);top:50%;left:50%;transform:translate(-50%,-50%);}
+.faq-icon::before{width:16px;height:1.4px;}
+.faq-icon::after{width:1.4px;height:16px;transition:transform .35s var(--ease);}
+.faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg) scaleY(0);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+.faq-a p{padding-bottom:1.9rem;color:#5b5b58;font-weight:300;max-width:60ch;line-height:1.7;}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1.1fr 1fr;border-radius:22px;overflow:hidden;min-height:640px;}
+.contact-media{position:relative;}
+.contact-media img{width:100%;height:100%;object-fit:cover;}
+.contact-media::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,52,88,.85),transparent 55%);}
+.contact-media-text{position:absolute;left:2.4rem;bottom:2.4rem;color:#fff;z-index:2;}
+.contact-media-text .serif{font-size:1.9rem;font-style:italic;max-width:12ch;line-height:1.15;}
+.contact-form{background:var(--accent);color:var(--cream);padding:4rem 3.4rem;}
+.contact-form h3{font-size:2rem;margin-bottom:.6rem;}
+.contact-form p.lead{color:rgba(255,253,248,.65);font-size:.9rem;margin-bottom:2.2rem;font-weight:300;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.1rem;}
+.f-field{position:relative;}
+.f-field input,.f-field textarea,.f-field select{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,253,248,.3);padding:.75rem .1rem;color:var(--cream);font-size:.92rem;font-family:inherit;}
+.f-field select option{color:#111;}
+.f-field input::placeholder,.f-field textarea::placeholder{color:rgba(255,253,248,.45);}
+.f-field input:focus,.f-field textarea:focus,.f-field select:focus{outline:none;border-color:var(--secondary);}
+.contact-form .btn-solid{margin-top:1.6rem;width:100%;justify-content:center;}
+.office-line{margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid rgba(255,253,248,.2);font-size:.85rem;line-height:1.7;color:rgba(255,253,248,.75);}
+.office-line b{color:var(--cream);display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;margin-bottom:.4rem;}
+@media(max-width:900px){.contact-wrap,.f-row{grid-template-columns:1fr;}.contact-media{min-height:280px;}.contact-form{padding:3rem 1.8rem;}}
+
+/* FOOTER */
+footer{background:#0d1b2a;color:var(--cream);position:relative;overflow:hidden;padding-top:6rem;}
+.mtn-silhouette{position:absolute;bottom:0;left:0;width:100%;opacity:.5;pointer-events:none;}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:3rem;position:relative;z-index:2;padding-bottom:4rem;}
+.footer-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.35;max-width:16ch;}
+.footer-col h5{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary);margin-bottom:1.3rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+.footer-col a{font-size:.9rem;color:rgba(255,253,248,.75);transition:.3s;}
+.footer-col a:hover{color:var(--secondary);}
+.footer-social{display:flex;gap:.9rem;margin-top:1.4rem;}
+.footer-social a{width:38px;height:38px;border:1px solid rgba(255,253,248,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s;}
+.footer-social a:hover{background:var(--secondary);border-color:var(--secondary);}
+.news-form{display:flex;border-bottom:1px solid rgba(255,253,248,.3);margin-top:1rem;padding-bottom:.6rem;}
+.news-form input{flex:1;background:transparent;border:none;color:var(--cream);font-size:.9rem;}
+.news-form input::placeholder{color:rgba(255,253,248,.4);}
+.news-form button{color:var(--secondary);font-size:.85rem;}
+.footer-insta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:relative;z-index:2;padding-bottom:3rem;}
+.footer-insta img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;transition:transform .4s;}
+.footer-insta a:hover img{transform:scale(1.06);}
+.footer-bottom{position:relative;z-index:2;border-top:1px solid rgba(255,253,248,.15);padding:1.8rem 0;display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,253,248,.55);flex-wrap:wrap;gap:1rem;}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;}.footer-insta{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:560px){.footer-top{grid-template-columns:1fr;}}
+
+/* reveal animation base */
+.reveal{opacity:0;transform:translateY(40px);}
+
+/* sticky CTA mobile */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:400;background:rgba(248,247,244,.92);backdrop-filter:blur(14px);
+  padding:.9rem 5vw;display:none;justify-content:space-between;align-items:center;box-shadow:0 -4px 24px rgba(0,0,0,.08);}
+.sticky-cta .btn-solid{padding:.75rem 1.6rem;}
+@media(max-width:900px){.sticky-cta{display:flex;}}
+
+/* mobile nav drawer */
+.mobile-drawer{position:fixed;inset:0;background:var(--accent);z-index:590;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;transform:translateX(100%);transition:transform .55s var(--ease);}
+.mobile-drawer.open{transform:translateX(0);}
+.mobile-drawer a{display:block;color:var(--cream);font-family:'Playfair Display',serif;font-size:2rem;font-style:italic;padding:.5rem 0;}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div id="preloader">
+  <div class="word"><span id="preWord">Ghumo India</span></div>
+  <div class="preload-bar"><i id="preBar"></i></div>
+  <div class="preload-pct" id="prePct">0%</div>
+</div>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#top" class="logo">Ghumo<em>India</em></a>
+      <ul class="nav-links">
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#explore">Explore</a></li>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#trips">Trips</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-outline">Join Community</a>
+        <a href="#trips" class="btn btn-solid">Explore Trips</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#stories">Stories</a>
+  <a href="#explore">Explore</a>
+  <a href="#experiences">Experiences</a>
+  <a href="#trips">Trips</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1600&q=70">
+      <source src="https://assets.mixkit.co/videos/1762/1762-360.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><i></i> Ghumo India Community</div>
+    <h1>
+      <span class="line"><span>Don't Just Visit</span></span>
+      <span class="line"><span><em>India.</em></span></span>
+      <span class="line"><span>Live It.</span></span>
+    </h1>
+    <p class="hero-sub">Join 10,000+ travelers exploring the mountains, deserts, coastlines and cultures of India — together.</p>
+    <div class="hero-actions">
+      <a href="#trips" class="btn btn-solid">Explore Trips</a>
+      <a href="#stories" class="watch-btn">
+        <span class="watch-circle">
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 1L13 7L2 13V1Z" fill="#FFFDF8"/></svg>
+        </span>
+        Watch Our Story
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>100+</b><span>Destinations</span></div>
+      <div class="hstat"><b>25k</b><span>Happy Travelers</span></div>
+      <div class="hstat"><b>4.8★</b><span>Rating</span></div>
+      <div class="hstat"><b>500+</b><span>Community Trips</span></div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><div class="mouse"><i></i></div><span>SCROLL</span></div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Travel Together</span><span>Experience Forever</span><span>Not Just Trips</span><span>A Community That Travels</span>
+    <span>Travel Together</span><span>Experience Forever</span><span>Not Just Trips</span><span>A Community That Travels</span>
+  </div>
+</div>
+
+<!-- TRAVEL STORIES MASONRY -->
+<section class="pad" id="stories">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Travel Stories</span>
+        <h2 class="section-title reveal">Every Journey<br>Starts With <em>A Story.</em></h2>
+      </div>
+      <p class="section-desc reveal">Real footage from real trips — mountains, food, culture, campfires and everything in between, shot by the community itself.</p>
+    </div>
+    <div class="masonry" id="masonryGrid"></div>
+  </div>
+</section>
+
+<!-- REELS -->
+<section class="reels-band pad">
+  <div class="container" style="margin-bottom:2.6rem;">
+    <span class="eyebrow" style="color:#E3A857;">Travel Reels</span>
+    <h2 class="section-title reveal" style="color:var(--cream);">Scroll Through<br>The <em>Journey.</em></h2>
+  </div>
+  <div class="reels-scroll" id="reelsScroll"></div>
+</section>
+
+<!-- WHY GHUMO INDIA -->
+<section class="pad" id="why">
+  <div class="container">
+    <span class="eyebrow">Why Ghumo India</span>
+    <h2 class="section-title reveal" style="margin-top:1rem;max-width:20ch;">Travel With Strangers.<br>Return With <em>Family.</em></h2>
+    <div id="whyRows" style="margin-top:2rem;"></div>
+  </div>
+</section>
+
+<!-- EXPLORE INDIA -->
+<section class="pad" id="explore" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Explore India</span>
+        <h2 class="section-title reveal">India Is Too Beautiful<br>To See <em>Alone.</em></h2>
+      </div>
+      <p class="section-desc reveal">Ten regions, endless stories. Hover a destination to preview the journey.</p>
+    </div>
+    <div class="explore-grid" id="exploreGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURED EXPERIENCES -->
+<section class="pad" id="experiences">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Featured Experiences</span>
+        <h2 class="section-title reveal">Choose Your<br>Kind Of <em>Wild.</em></h2>
+      </div>
+      <p class="section-desc reveal">From high-altitude camping to luxury escapes — every experience is community-led and expert-guided.</p>
+    </div>
+    <div class="exp-grid" id="expGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="pad" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Travel Gallery</span>
+        <h2 class="section-title reveal">A Thousand Frames.<br>One <em>Feeling.</em></h2>
+      </div>
+    </div>
+    <div class="pin-grid" id="pinGrid"></div>
+  </div>
+</section>
+
+<!-- COMMUNITY MOMENTS -->
+<section class="pad">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Community Moments</span>
+        <h2 class="section-title reveal">Not Just Trips.<br>A Community <em>That Travels.</em></h2>
+      </div>
+    </div>
+    <div class="collage" id="collageGrid"></div>
+  </div>
+</section>
+
+<!-- UPCOMING TRIPS -->
+<section class="pad" id="trips" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Upcoming Trips</span>
+        <h2 class="section-title reveal">The Mountains<br>Are <em>Calling.</em></h2>
+      </div>
+      <p class="section-desc reveal">Limited seats. Verified leaders. Book before the trail fills up.</p>
+    </div>
+    <div id="tripsTimeline"></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="pad">
+  <div class="container">
+    <span class="eyebrow">Trip Categories</span>
+    <h2 class="section-title reveal" style="margin-top:1rem;">Every Traveler.<br><em>Every Terrain.</em></h2>
+    <div class="cat-scroll" id="catScroll" style="margin-top:2.6rem;"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="pad">
+  <div class="container">
+    <span class="eyebrow">Testimonials</span>
+    <h2 class="section-title reveal" style="margin-top:1rem;margin-bottom:2.6rem;">Stories From<br>The <em>Road.</em></h2>
+    <div class="testi-wrap" id="testiWrap"></div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers-band pad">
+  <div class="container">
+    <div class="num-grid">
+      <div class="num-item"><b data-count="25000">0</b><span>Travelers</span></div>
+      <div class="num-item"><b data-count="150">0</b><span>Destinations</span></div>
+      <div class="num-item"><b data-count="4.8" data-decimal="1">0</b><span>Google Rating ★</span></div>
+      <div class="num-item"><b data-count="800">0</b><span>Trips Completed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pad" style="background:var(--cream);">
+  <div class="container" style="max-width:920px;">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="section-title reveal" style="margin-top:1rem;margin-bottom:2.6rem;">Questions Before<br>You <em>Wander.</em></h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad" id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-media">
+        <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=75" alt="Traveler on a mountain trail in India">
+        <div class="contact-media-text">
+          <span class="eyebrow" style="color:#E3A857;">Get In Touch</span>
+          <p class="serif">Travel Together.<br>Experience Forever.</p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 class="serif">Plan Your Next Trip</h3>
+        <p class="lead">Tell us where you'd like to wander — our trip leaders will reach out within 24 hours.</p>
+        <form id="contactForm" onsubmit="return false;">
+          <div class="f-row">
+            <div class="f-field"><input type="text" placeholder="Full Name" required></div>
+            <div class="f-field"><input type="tel" placeholder="Phone Number" required></div>
+          </div>
+          <div class="f-row">
+            <div class="f-field"><input type="email" placeholder="Email Address" required></div>
+            <div class="f-field">
+              <select required>
+                <option value="" disabled selected>Interested In</option>
+                <option>Camping</option><option>Trekking</option><option>Bike Expedition</option>
+                <option>Luxury Escape</option><option>Backpacking</option><option>Weekend Trip</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-field"><textarea rows="3" placeholder="Tell us about your dream trip..."></textarea></div>
+          <button class="btn btn-solid" type="submit">Send Inquiry</button>
+        </form>
+        <div class="office-line">
+          <b>Office</b>
+          NRK BizPark, 110, Behind C21 Mall, Scheme 54 PU4, Indore, Madhya Pradesh<br>
+          Phone: 07389898141
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="mtn-silhouette" viewBox="0 0 1440 220" preserveAspectRatio="none"><path fill="#112336" d="M0 220 L0 140 L140 40 L260 120 L400 20 L560 130 L700 60 L860 150 L1000 50 L1160 140 L1300 70 L1440 150 L1440 220 Z"/></svg>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#top" class="logo" style="font-size:1.5rem;">Ghumo<em>India</em></a>
+        <p class="footer-quote" style="margin-top:1.6rem;">"The mountains are calling, and we must go."</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#stories">Travel Stories</a></li>
+          <li><a href="#explore">Destinations</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#trips">Upcoming Trips</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Community</h5>
+        <ul>
+          <li><a href="#">Become a Trip Leader</a></li>
+          <li><a href="#">Safety Standards</a></li>
+          <li><a href="#">Reviews</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Newsletter</h5>
+        <p style="font-size:.88rem;color:rgba(255,253,248,.65);">Get hidden destinations and trip drops in your inbox.</p>
+        <div class="news-form"><input type="email" placeholder="Your email"><button>Join →</button></div>
+      </div>
+    </div>
+    <div class="footer-insta" id="footerInsta"></div>
+    <div class="footer-bottom">
+      <span>© 2026 Ghumo India Community. All rights reserved.</span>
+      <span>Indore, Madhya Pradesh · 07389898141</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;">Ready to wander?</div>
+    <div style="font-size:.7rem;color:#6b6b68;">25,000+ travelers already have</div>
+  </div>
+  <a href="#trips" class="btn btn-solid">Explore Trips</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ============ DATA ============ */
+const IMG = {
+  himalayas1:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=70",
+  himalayas2:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=70",
+  lake:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=70",
+  mtnsunset:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=900&q=70",
+  reflection:"https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=900&q=70",
+  greenmtn:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900&q=70",
+  clouds:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&q=70",
+  ridge:"https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?w=900&q=70",
+  peak:"https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=900&q=70",
+  valley:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=70",
+  tajmahal:"https://images.unsplash.com/photo-1477414348463-c0eb7f1359b6?w=900&q=70",
+  taj2:"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&q=70",
+  varanasi:"https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=70",
+  jaipur:"https://images.unsplash.com/photo-1599661046289-e31897846e41?w=900&q=70",
+  market:"https://images.unsplash.com/photo-1587135941948-670b381f08ce?w=900&q=70",
+  boat:"https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=70",
+  yoga:"https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=900&q=70",
+  camptent:"https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=900&q=70",
+  camping2:"https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=900&q=70",
+  bonfirepeople:"https://images.unsplash.com/photo-1475483768296-6163e08872a1?w=900&q=70",
+  bonfirenight:"https://images.unsplash.com/photo-1517824806704-9040b037703b?w=900&q=70",
+  food1:"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=900&q=70",
+  food2:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900&q=70",
+  food3:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900&q=70",
+  roadtrip:"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=900&q=70",
+  roadcurve:"https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=900&q=70",
+  bike:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&q=70",
+  desert:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=70",
+  beach:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=900&q=70",
+  backpack:"https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=900&q=70",
+  trek:"https://images.unsplash.com/photo-1551632811-561732d1e306?w=900&q=70",
+  wildlife:"https://images.unsplash.com/photo-1549366021-9f761d450615?w=900&q=70",
+  river:"https://images.unsplash.com/photo-1530866495561-507c9faab2ed?w=900&q=70",
+  culture:"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&q=70",
+  friends:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=70",
+  bus:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900&q=70",
+  cafe:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=70",
+  night:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=70",
+  smiles:"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&q=70",
+  goa:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=900&q=70",
+  kerala:"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=900&q=70",
+  kashmir:"https://images.unsplash.com/photo-1566837945700-30057527ade0?w=900&q=70",
+  andaman:"https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=900&q=70",
+  rajasthan:"https://images.unsplash.com/photo-1599661046289-e31897846e41?w=900&q=70"
+};
+const VID = {
+  mtn1:"https://assets.mixkit.co/videos/1762/1762-360.mp4",
+  forest:"https://assets.mixkit.co/videos/532/532-360.mp4",
+  droneTrees:"https://assets.mixkit.co/videos/613/613-360.mp4",
+  bay:"https://assets.mixkit.co/videos/1940/1940-360.mp4",
+  shore:"https://assets.mixkit.co/videos/1090/1090-360.mp4",
+  clouds:"https://assets.mixkit.co/videos/2408/2408-360.mp4",
+  highway:"https://assets.mixkit.co/videos/4633/4633-360.mp4",
+  curvyRoad:"https://assets.mixkit.co/videos/41576/41576-360.mp4",
+  sunsetRoad:"https://assets.mixkit.co/videos/50267/50267-360.mp4",
+  busRide:"https://assets.mixkit.co/videos/4394/4394-360.mp4",
+  scenicHwy:"https://assets.mixkit.co/active_storage/video_items/100341/1723061354/100341-video-360.mp4",
+  bonfire:"https://assets.mixkit.co/videos/1243/1243-360.mp4",
+  campfireNight:"https://assets.mixkit.co/videos/514/514-360.mp4",
+  campfireDrink:"https://assets.mixkit.co/videos/513/513-360.mp4",
+  tentDog:"https://assets.mixkit.co/videos/576/576-360.mp4",
+  desertFire:"https://assets.mixkit.co/videos/32764/32764-360.mp4",
+  nightCity:"https://assets.mixkit.co/videos/49846/49846-360.mp4",
+  rainyNight:"https://assets.mixkit.co/videos/4332/4332-360.mp4"
+};
+
+/* Travel Stories masonry */
+const stories = [
+  {t:'video',src:VID.mtn1,tag:'Himalayas · Drone',cls:'big'},
+  {t:'img',src:IMG.food1,tag:'Local Cuisine'},
+  {t:'img',src:IMG.varanasi,tag:'Culture · Varanasi'},
+  {t:'video',src:VID.bonfire,tag:'Camping',cls:'tall'},
+  {t:'img',src:IMG.tajmahal,tag:'Heritage'},
+  {t:'img',src:IMG.trek,tag:'Trekking'},
+  {t:'video',src:VID.curvyRoad,tag:'Road Trip',cls:'wide'},
+  {t:'img',src:IMG.desert,tag:'Rann of Kutch'},
+  {t:'img',src:IMG.lake,tag:'Alpine Lake'},
+  {t:'img',src:IMG.friends,tag:'Community'},
+  {t:'video',src:VID.campfireNight,tag:'Bonfire Nights'},
+  {t:'img',src:IMG.beach,tag:'Coastline · Goa'},
+];
+const masonry = document.getElementById('masonryGrid');
+stories.forEach(s=>{
+  const el = document.createElement('div');
+  el.className = 'm-tile ' + (s.cls||'');
+  el.innerHTML = (s.t==='video'
+    ? `<video src="${s.src}" muted loop playsinline autoplay></video>`
+    : `<img src="${s.src}" loading="lazy" alt="${s.tag}">`) + `<span class="tag">${s.tag}</span>`;
+  masonry.appendChild(el);
+});
+
+/* Reels */
+const reels = [
+  {v:VID.campfireDrink,label:'Food'},
+  {v:VID.desertFire,label:'Camping'},
+  {v:VID.curvyRoad,label:'Bike Ride'},
+  {v:VID.mtn1,label:'Snow · Himalayas'},
+  {v:VID.nightCity,label:'Nightlife'},
+  {v:VID.bonfire,label:'Bonfire'},
+  {v:VID.busRide,label:'Road Trip'},
+];
+const reelsScroll = document.getElementById('reelsScroll');
+reels.forEach(r=>{
+  const el = document.createElement('div');
+  el.className='reel-phone';
+  el.innerHTML = `<div class="reel-frame"><div class="notch"></div><video src="${r.v}" muted loop playsinline autoplay></video><div class="glabel">${r.label}</div></div><div class="reel-caption">${r.label}</div>`;
+  reelsScroll.appendChild(el);
+});
+
+/* Why rows */
+const whys = [
+  {img:IMG.friends,num:'01',title:'Verified Community',text:'Every traveler is verified before joining a trip — so you always travel with people you can trust, not strangers off the internet.'},
+  {img:IMG.trek,num:'02',title:'Expert Trip Leaders',text:'Our leaders have led 500+ trips across India\'s toughest terrain — from Himalayan passes to desert dunes — and they know every trail by heart.'},
+  {img:IMG.ridge,num:'03',title:'Hidden Destinations',text:'We go where the guidebooks don\'t — remote villages, unmapped valleys and quiet corners of India most travelers never find.'},
+  {img:IMG.camping2,num:'04',title:'Safe Travel, Premium Stays',text:'Curated stays, vetted transport and 24/7 support on every trip — comfort and safety without losing the sense of adventure.'},
+];
+const whyRows = document.getElementById('whyRows');
+whys.forEach((w,i)=>{
+  const el = document.createElement('div');
+  el.className = 'why-row reveal' + (i%2? ' rev':'');
+  el.innerHTML = `
+    <div class="why-media"><img src="${w.img}" loading="lazy" alt="${w.title}"></div>
+    <div class="why-text"><div class="why-num">${w.num}</div><h3>${w.title}</h3><p>${w.text}</p></div>`;
+  whyRows.appendChild(el);
+});
+
+/* Explore destinations */
+const destinations = [
+  {name:'Ladakh',img:IMG.himalayas1,season:'May – Sep',price:'₹18,999'},
+  {name:'Spiti Valley',img:IMG.ridge,season:'Jun – Oct',price:'₹16,499'},
+  {name:'Kashmir',img:IMG.kashmir,season:'Mar – Jun',price:'₹21,999'},
+  {name:'Meghalaya',img:IMG.forest?IMG.forest:IMG.greenmtn,season:'Oct – Apr',price:'₹15,999'},
+  {name:'Kerala',img:IMG.river,season:'Sep – Mar',price:'₹14,499'},
+  {name:'Goa',img:IMG.beach,season:'Nov – Feb',price:'₹9,999'},
+  {name:'Rajasthan',img:IMG.rajasthan,season:'Oct – Mar',price:'₹12,999'},
+  {name:'Varanasi',img:IMG.varanasi,season:'Oct – Mar',price:'₹8,999'},
+  {name:'Andaman',img:IMG.andaman,season:'Nov – May',price:'₹24,999'},
+  {name:'Rann of Kutch',img:IMG.desert,season:'Nov – Feb',price:'₹11,499'},
+];
+const exploreGrid = document.getElementById('exploreGrid');
+destinations.forEach(d=>{
+  const el = document.createElement('div');
+  el.className='dest-card';
+  el.innerHTML = `<img src="${d.img}" loading="lazy" alt="${d.name}">
+    <div class="dest-more">↗</div>
+    <div class="dest-info"><div class="dname">${d.name}</div><div class="dmeta"><span>${d.season}</span><span>${d.price}</span></div></div>`;
+  exploreGrid.appendChild(el);
+});
+
+/* Featured experiences */
+const experiences = [
+  {tag:'Adventure',title:'Camping Under Stars',v:VID.desertFire},
+  {tag:'Road',title:'Cross-Country Road Trips',v:VID.curvyRoad},
+  {tag:'Motion',title:'Bike Expeditions',v:VID.scenicHwy},
+  {tag:'Comfort',title:'Luxury Escapes',img:IMG.lake},
+  {tag:'Freedom',title:'Backpacking Trails',img:IMG.trek},
+  {tag:'Lens',title:'Photography Tours',img:IMG.mtnsunset},
+  {tag:'Culture',title:'Festival Tours',img:IMG.market},
+  {tag:'Wild',title:'Wildlife Safaris',img:IMG.wildlife},
+  {tag:'Water',title:'River Rafting',img:IMG.river},
+];
+const expGrid = document.getElementById('expGrid');
+experiences.forEach(e=>{
+  const el = document.createElement('div');
+  el.className='exp-card';
+  el.innerHTML = (e.v ? `<video src="${e.v}" muted loop playsinline autoplay></video>` : `<img src="${e.img}" loading="lazy" alt="${e.title}">`)
+    + `<div class="exp-label"><div class="etag">${e.tag}</div><h4>${e.title}</h4></div>`;
+  expGrid.appendChild(el);
+});
+
+/* Pinterest gallery */
+const galleryImgs = [IMG.himalayas1,IMG.food1,IMG.varanasi,IMG.trek,IMG.tajmahal,IMG.lake,IMG.desert,IMG.beach,
+  IMG.friends,IMG.market,IMG.bonfirenight,IMG.river,IMG.mtnsunset,IMG.camping2,IMG.reflection,IMG.rajasthan,
+  IMG.wildlife,IMG.jaipur,IMG.smiles,IMG.cafe,IMG.night,IMG.roadcurve,IMG.bike,IMG.culture];
+const galleryVids = [VID.curvyRoad,VID.bonfire,VID.mtn1];
+const pinGrid = document.getElementById('pinGrid');
+galleryImgs.forEach((src,i)=>{
+  const el = document.createElement('div');
+  el.className='pin-item';
+  el.innerHTML = `<img src="${src}" loading="lazy" alt="Travel gallery">`;
+  pinGrid.appendChild(el);
+  if(i%7===3 && galleryVids.length){
+    const v = document.createElement('div');
+    v.className='pin-item';
+    v.innerHTML = `<video src="${galleryVids.pop()}" muted loop playsinline autoplay></video>`;
+    pinGrid.appendChild(v);
+  }
+});
+
+/* Collage */
+const collage = [IMG.bonfirenight,IMG.bus,IMG.cafe,IMG.himalayas2,IMG.camping2,IMG.himalayas1,IMG.night,IMG.smiles];
+const collageGrid = document.getElementById('collageGrid');
+collage.forEach((src,i)=>{
+  const el = document.createElement('div');
+  el.className = 'c-item c'+(i+1);
+  el.innerHTML = `<img src="${src}" loading="lazy" alt="Community moment">`;
+  collageGrid.appendChild(el);
+});
+
+/* Upcoming trips */
+const trips = [
+  {name:'Spiti Valley Circuit',sub:'8 Days · Base Camp to High Passes',img:IMG.ridge,dur:'8 Days',diff:'Moderate',price:'₹16,499',seats:'6 seats left'},
+  {name:'Ladakh Bike Expedition',sub:'10 Days · Leh to Pangong to Nubra',img:IMG.himalayas1,dur:'10 Days',diff:'Difficult',price:'₹24,999',seats:'4 seats left'},
+  {name:'Meghalaya Living Roots',sub:'6 Days · Cherrapunji & Living Root Bridges',img:IMG.forest?IMG.forest:IMG.greenmtn,dur:'6 Days',diff:'Easy',price:'₹15,999',seats:'11 seats left'},
+  {name:'Kerala Backwaters',sub:'5 Days · Alleppey Houseboat & Munnar',img:IMG.river,dur:'5 Days',diff:'Easy',price:'₹14,499',seats:'9 seats left'},
+  {name:'Rann of Kutch Full Moon',sub:'4 Days · White Desert Camping',img:IMG.desert,dur:'4 Days',diff:'Easy',price:'₹11,499',seats:'14 seats left'},
+];
+const tripsTimeline = document.getElementById('tripsTimeline');
+trips.forEach(t=>{
+  const el = document.createElement('div');
+  el.className='trip-row reveal';
+  el.innerHTML = `
+    <div class="trip-thumb"><img src="${t.img}" loading="lazy" alt="${t.name}"></div>
+    <div class="trip-name">${t.name}<small>${t.sub}</small></div>
+    <div class="trip-meta">${t.dur}</div>
+    <div class="trip-diff">${t.diff}</div>
+    <div><div class="trip-price">${t.price}</div><div class="trip-seats">${t.seats}</div></div>
+    <a href="#contact" class="trip-btn">Book Now</a>`;
+  tripsTimeline.appendChild(el);
+});
+
+/* Categories */
+const cats = [
+  {name:'Adventure',img:IMG.trek},{name:'Weekend',img:IMG.roadcurve},{name:'International',img:IMG.beach},
+  {name:'Luxury',img:IMG.lake},{name:'Women Special',img:IMG.friends},{name:'College Trips',img:IMG.bus},
+  {name:'Family Tours',img:IMG.kerala},{name:'Corporate',img:IMG.cafe},
+];
+const catScroll = document.getElementById('catScroll');
+cats.forEach(c=>{
+  const el = document.createElement('div');
+  el.className='cat-item';
+  el.innerHTML = `<div class="cat-circle"><img src="${c.img}" loading="lazy" alt="${c.name}"></div><span>${c.name}</span>`;
+  catScroll.appendChild(el);
+});
+
+/* Testimonials */
+const testis = [
+  {img:IMG.himalayas1,quote:'"I joined solo, terrified. I left with twelve new best friends and a phone full of memories I\'ll keep forever."',name:'Ritika Sharma',trip:'Spiti Valley Circuit'},
+  {img:IMG.desert,quote:'"Ghumo India doesn\'t sell trips. They build tribes. The Rann of Kutch full moon night changed how I see travel."',name:'Aman Verma',trip:'Rann of Kutch'},
+  {img:IMG.river,quote:'"Every detail was handled — stays, safety, food — so all I had to do was show up and fall in love with Kerala."',name:'Sana Iyer',trip:'Kerala Backwaters'},
+];
+const testiWrap = document.getElementById('testiWrap');
+testis.forEach((t,i)=>{
+  const el=document.createElement('div');
+  el.className='testi-slide'+(i===0?' active':'');
+  el.innerHTML = `<img src="${t.img}" loading="lazy" alt="${t.name}">
+    <div class="testi-content"><p class="testi-quote">${t.quote}</p><p class="testi-name"><b>${t.name}</b> — ${t.trip}</p></div>`;
+  testiWrap.appendChild(el);
+});
+const testiNav = document.createElement('div');
+testiNav.className='testi-nav';
+testiNav.innerHTML = `<button id="testiPrev">←</button><button id="testiNext">→</button>`;
+testiWrap.appendChild(testiNav);
+let testiIdx=0;
+function showTesti(n){
+  const slides=testiWrap.querySelectorAll('.testi-slide');
+  slides[testiIdx].classList.remove('active');
+  testiIdx=(n+slides.length)%slides.length;
+  slides[testiIdx].classList.add('active');
+}
+document.getElementById('testiPrev').onclick=()=>showTesti(testiIdx-1);
+document.getElementById('testiNext').onclick=()=>showTesti(testiIdx+1);
+setInterval(()=>showTesti(testiIdx+1),6000);
+
+/* FAQ */
+const faqs = [
+  {q:'Do I need to travel with a group I already know?',a:'Not at all — most of our travelers join solo. Every trip is designed to help strangers become friends within the first day, through shared stays, group activities and community leaders.'},
+  {q:'Are Ghumo India trips safe for solo women travelers?',a:'Yes. We run verified community checks, maintain women-only trip options, and every trip has a trained leader plus 24/7 emergency support throughout the journey.'},
+  {q:'What is included in the trip price?',a:'Accommodation, most meals, local transport, permits, a trip leader, and all listed activities are included. Flights/trains to the base city and personal expenses are not.'},
+  {q:'Can I customize a trip for my group or company?',a:'Yes — we run private group, college and corporate trips. Reach out via the contact form and our team will design a custom itinerary for you.'},
+  {q:'What is the cancellation policy?',a:'Full refund up to 15 days before departure, 50% refund up to 7 days before. Inside 7 days, cancellations are non-refundable but transferable to another traveler.'},
+];
+const faqList = document.getElementById('faqList');
+faqs.forEach(f=>{
+  const el=document.createElement('div');
+  el.className='faq-item';
+  el.innerHTML = `<div class="faq-q"><h4>${f.q}</h4><div class="faq-icon"></div></div><div class="faq-a"><p>${f.a}</p></div>`;
+  el.querySelector('.faq-q').addEventListener('click',()=>{
+    const wasOpen = el.classList.contains('open');
+    faqList.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null;});
+    if(!wasOpen){ el.classList.add('open'); const a=el.querySelector('.faq-a'); a.style.maxHeight=a.scrollHeight+'px'; }
+  });
+  faqList.appendChild(el);
+});
+
+/* Footer instagram grid */
+const instaImgs=[IMG.himalayas1,IMG.food1,IMG.bonfirenight,IMG.trek,IMG.desert,IMG.friends];
+const footerInsta=document.getElementById('footerInsta');
+instaImgs.forEach(src=>{
+  const a=document.createElement('a');
+  a.href='#';
+  a.innerHTML=`<img src="${src}" loading="lazy" alt="Instagram">`;
+  footerInsta.appendChild(a);
+});
+
+/* ============ INTERACTION / MOTION ============ */
+if (typeof gsap === 'undefined') {
+  console.warn('GSAP failed to load from CDN — animations are disabled, content still renders.');
+} else {
+
+// Lenis smooth scroll (degrades gracefully to native scroll if the CDN script didn't load)
+if (typeof Lenis !== 'undefined') {
+  const lenis = new Lenis({duration:1.1,smoothWheel:true});
+  function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  lenis.on('scroll', ()=>{ if(window.ScrollTrigger) ScrollTrigger.update(); });
+} else {
+  console.warn('Lenis failed to load from CDN — falling back to native scroll.');
+}
+
+gsap.registerPlugin(ScrollTrigger);
+
+// custom cursor
+const cursor=document.getElementById('cursor'), ring=document.getElementById('cursorRing');
+window.addEventListener('mousemove', e=>{
+  gsap.to(cursor,{x:e.clientX,y:e.clientY,duration:.1});
+  gsap.to(ring,{x:e.clientX,y:e.clientY,duration:.35,ease:'power3.out'});
+});
+document.querySelectorAll('a,button,.m-tile,.dest-card,.exp-card,.pin-item,.cat-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('big'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('big'));
+});
+
+// preloader
+const words=['Ghumo India','Travel Together','Experience Forever'];
+let wi=0;
+const preWord=document.getElementById('preWord'), preBar=document.getElementById('preBar'), prePct=document.getElementById('prePct');
+function typeIn(){
+  preWord.textContent=words[wi];
+  gsap.fromTo(preWord,{y:'110%'},{y:'0%',duration:.6,ease:'power3.out'});
+}
+typeIn();
+let pct=0;
+const preTimer=setInterval(()=>{
+  pct+=Math.random()*18;
+  if(pct>100)pct=100;
+  preBar.style.width=pct+'%';
+  prePct.textContent=Math.floor(pct)+'%';
+  if(pct>=33 && wi===0){wi=1;typeIn();}
+  if(pct>=66 && wi===1){wi=2;typeIn();}
+  if(pct>=100){
+    clearInterval(preTimer);
+    setTimeout(()=>{
+      document.getElementById('preloader').classList.add('done');
+      document.body.style.cursor='';
+      playHero();
+    },350);
+  }
+},220);
+
+function playHero(){
+  const tl=gsap.timeline({delay:.15});
+  tl.to('.hero h1 .line span',{y:'0%',duration:1,ease:'power4.out',stagger:.12})
+    .to('.hero-eyebrow',{opacity:1,duration:.6},'-=.7')
+    .fromTo('.hero-sub',{opacity:0,y:20},{opacity:1,y:0,duration:.8},'-=.6')
+    .fromTo('.hero-actions',{opacity:0,y:20},{opacity:1,y:0,duration:.8},'-=.6')
+    .fromTo('.hero-stats .hstat',{opacity:0,y:16},{opacity:1,y:0,duration:.6,stagger:.1},'-=.5');
+  gsap.to('.hero-media video, .hero-media img',{scale:1,duration:8,ease:'power1.out'});
+}
+
+// header on scroll
+const header=document.getElementById('siteHeader');
+ScrollTrigger.create({start:80,end:99999,onUpdate:self=>{
+  header.classList.toggle('scrolled', self.scroll()>80 || window.scrollY>80);
+}});
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled', window.scrollY>80));
+
+// mobile menu
+const hamburger=document.getElementById('hamburger'), drawer=document.getElementById('mobileDrawer');
+hamburger.addEventListener('click',()=>{
+  drawer.classList.toggle('open');
+});
+drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>drawer.classList.remove('open')));
+
+// scroll reveals
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:1,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+gsap.utils.toArray('.m-tile,.dest-card,.exp-card,.pin-item,.trip-row,.c-item,.cat-item').forEach((el,i)=>{
+  gsap.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.8,ease:'power3.out',delay:(i%6)*.05,
+    scrollTrigger:{trigger:el,start:'top 92%'}});
+});
+
+// masonry / gallery parallax tilt on hover (mouse move within tile)
+document.querySelectorAll('.m-tile img, .m-tile video, .exp-card img, .exp-card video').forEach(media=>{
+  const tile=media.parentElement;
+  tile.addEventListener('mousemove',e=>{
+    const r=tile.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*14;
+    const y=((e.clientY-r.top)/r.height-.5)*14;
+    gsap.to(media,{x:x,y:y,duration:.6,ease:'power2.out'});
+  });
+  tile.addEventListener('mouseleave',()=>gsap.to(media,{x:0,y:0,duration:.6}));
+});
+
+// magnetic buttons
+document.querySelectorAll('.btn-solid, .watch-circle').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    gsap.to(btn,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.3,duration:.3});
+  });
+  btn.addEventListener('mouseleave',()=>gsap.to(btn,{x:0,y:0,duration:.4,ease:'elastic.out(1,.4)'}));
+});
+
+// animated counters
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target=parseFloat(el.dataset.count);
+  const decimals=parseInt(el.dataset.decimal||'0');
+  ScrollTrigger.create({
+    trigger:el,start:'top 90%',once:true,
+    onEnter:()=>{
+      let obj={v:0};
+      gsap.to(obj,{v:target,duration:2,ease:'power2.out',onUpdate:()=>{
+        el.textContent = decimals ? obj.v.toFixed(decimals) : Math.floor(obj.v).toLocaleString();
+      }});
+    }
+  });
+});
+
+// horizontal parallax for why-media on scroll
+gsap.utils.toArray('.why-media img').forEach(img=>{
+  gsap.fromTo(img,{yPercent:-8},{yPercent:8,ease:'none',
+    scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}});
+});
+
+ScrollTrigger.refresh();
+
+} // end gsap guard
+</script>
+</body>
+</html>
